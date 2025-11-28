@@ -1,9 +1,10 @@
 import Tesseract from 'tesseract.js';
+import { validateMedicineData } from './medicineDatabase';
 
 /**
  * Extract medicine information from prescription image using OCR
  * @param {string} imageData - Base64 encoded image data
- * @returns {Promise<Array>} Array of extracted medicine objects
+ * @returns {Promise<Array>} Array of extracted and validated medicine objects
  */
 export async function extractMedicineFromImage(imageData) {
   try {
@@ -16,9 +17,21 @@ export async function extractMedicineFromImage(imageData) {
     console.log('Extracted text:', text);
 
     // Parse the extracted text to find medicine information
-    const medicines = parseMedicineText(text);
+    const rawMedicines = parseMedicineText(text);
     
-    return medicines;
+    // Validate and auto-correct each medicine
+    const validatedMedicines = rawMedicines.map(medicine => {
+      const validation = validateMedicineData(medicine);
+      return {
+        ...validation.validated,
+        confidence: validation.confidence,
+        needsReview: validation.needsReview,
+        corrections: validation.corrections,
+        original: validation.original
+      };
+    });
+    
+    return validatedMedicines;
   } catch (error) {
     console.error('OCR Error:', error);
     throw new Error('Failed to extract text from image');

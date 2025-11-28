@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import HomeNav from './pages/HomeNav';
 import ScanPrescription from './pages/ScanPrescription';
+import ReviewPrescription from './pages/ReviewPrescription';
 import MedicinesList from './pages/MedicinesList';
 import ReminderSetup from './pages/ReminderSetup';
 import CaregiverDashboard from './pages/CaregiverDashboard';
@@ -54,6 +55,10 @@ function App() {
           <Route 
             path="/scan" 
             element={<ScanPrescription medicines={medicines} setMedicines={setMedicines} />} 
+          />
+          <Route 
+            path="/review-prescription" 
+            element={<ReviewPrescription medicines={medicines} setMedicines={setMedicines} />} 
           />
           <Route 
             path="/medicines" 

@@ -30,17 +30,10 @@ function ScanPrescription({ medicines, setMedicines }) {
     try {
       const extracted = await extractMedicineFromImage(imageData);
       
-      // Add extracted medicines to the list
-      const newMedicines = extracted.map(med => ({
-        ...med,
-        id: Date.now() + Math.random(),
-        addedDate: new Date().toISOString()
-      }));
-      
-      setMedicines([...medicines, ...newMedicines]);
-      
-      // Navigate to medicines list to review
-      navigate('/medicines');
+      // Navigate to review screen for validation
+      navigate('/review-prescription', { 
+        state: { extractedMedicines: extracted }
+      });
     } catch (err) {
       setError('Failed to extract medicine details. Please try again or add manually.');
       console.error(err);
